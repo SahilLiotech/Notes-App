@@ -11,7 +11,7 @@ class FilterMenuWidget extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final selectedCategory = ref.watch(selectCategoryStateProvider);
+    final selectedCategory = ref.watch(notesProvider.select((s) => s.filterCategory));
     final primaryColor = const Color(0xFF6C63FF);
 
     return Wrap(
@@ -23,7 +23,6 @@ class FilterMenuWidget extends ConsumerWidget {
 
             return GestureDetector(
               onTap: () {
-                ref.read(selectCategoryStateProvider.notifier).update((state) => category);
                 ref.read(notesProvider.notifier).filterNotes(category);
               },
               child: Container(

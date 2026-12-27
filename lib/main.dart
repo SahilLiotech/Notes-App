@@ -39,9 +39,11 @@ class MyApp extends StatelessWidget {
             GlobalWidgetsLocalizations.delegate,
             FlutterQuillLocalizations.delegate,
           ],
-          // Bridge material_ui Theme/Localizations for legacy packages (e.g. flutter_quill, flutter_markdown_plus).
           builder: (context, child) {
             final previewChild = DevicePreview.appBuilder(context, child);
+            // Temporary bridge for legacy packages that still import package:flutter/material.dart
+            // (flutter_quill, flutter_markdown_plus, toastification, device_preview_minus).
+            // Remove once those dependencies migrate to package:material_ui.
             // ignore: deprecated_member_use
             return MaterialUiCompatibilityBridge(child: previewChild);
           },

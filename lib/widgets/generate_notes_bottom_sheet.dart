@@ -35,7 +35,7 @@ class _GenerateNotesBottomSheetState extends ConsumerState<GenerateNotesBottomSh
       CustomToast.shoeFailed("Error", "Please enter a prompt.");
       return;
     }
-    ref.read(isGeneratingProvider.notifier).state = true;
+    ref.read(aiToolsProvider.notifier).setGenerating(true);
 
     try {
       final modelNames = ['gemini-2.5-flash', 'gemini-1.5-flash', 'gemini-pro'];
@@ -58,12 +58,11 @@ class _GenerateNotesBottomSheetState extends ConsumerState<GenerateNotesBottomSh
 
       final result = await model.generateContent([Content.text(prompt)]);
 
-      ref.read(isGeneratingProvider.notifier).state = false;
+      ref.read(aiToolsProvider.notifier).setGenerating(false);
       if (result.text == null || result.text!.isEmpty) {
         CustomToast.shoeFailed("Error", "AI did not return any content. Please try a different prompt.");
       } else {
-        ref.read(generatedNotesContectProvider.notifier).state = result.text!;
-        ref.read(showPreviewProvider.notifier).state = true;
+        ref.read(aiToolsProvider.notifier).setGeneratedContent(result.text!, showPreview: true);
         CustomToast.showSuccess("Success", "Notes generated successfully.");
         debugPrint('Generated Notes: ${result.text}');
       }
@@ -71,12 +70,12 @@ class _GenerateNotesBottomSheetState extends ConsumerState<GenerateNotesBottomSh
       debugPrint('Error generating notes: $e \n StackTrace: $stack');
       CustomToast.shoeFailed("Error", "Failed to generate notes. Please try again.");
     } finally {
-      ref.read(isGeneratingProvider.notifier).state = false;
+      ref.read(aiToolsProvider.notifier).setGenerating(false);
     }
   }
 
   void _saveNote() {
-    final generatedContent = ref.read(generatedNotesContectProvider);
+    final generatedContent = ref.read(aiToolsProvider).generatedContent;
     if (generatedContent.trim().isNotEmpty) {
       ref
           .read(notesProvider.notifier)
@@ -96,7 +95,7 @@ class _GenerateNotesBottomSheetState extends ConsumerState<GenerateNotesBottomSh
 
   @override
   Widget build(BuildContext context) {
-    final showPreview = ref.watch(showPreviewProvider.select((value) => value));
+    final showPreview = ref.watch(aiToolsProvider.select((s) => s.showPreview));
     return Container(
       decoration: BoxDecoration(
         color: Colors.grey.shade100,
@@ -221,7 +220,7 @@ class _GenerateNotesBottomSheetState extends ConsumerState<GenerateNotesBottomSh
           height: 54,
           child: Consumer(
             builder: (context, ref, child) {
-              final isGenerating = ref.watch(isGeneratingProvider);
+              final isGenerating = ref.watch(aiToolsProvider.select((s) => s.isGenerating));
               return ElevatedButton(
                 onPressed: isGenerating ? null : _generateNotes,
                 style: ElevatedButton.styleFrom(
@@ -267,7 +266,7 @@ class _GenerateNotesBottomSheetState extends ConsumerState<GenerateNotesBottomSh
   }
 
   Widget _buildPreviewContent() {
-    final generatedContent = ref.watch(generatedNotesContectProvider);
+    final generatedContent = ref.watch(aiToolsProvider.select((s) => s.generatedContent));
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -359,7 +358,7 @@ class _GenerateNotesBottomSheetState extends ConsumerState<GenerateNotesBottomSh
                   builder: (context, ref, child) {
                     return OutlinedButton(
                       onPressed: () {
-                        ref.read(showPreviewProvider.notifier).state = false;
+                        ref.read(aiToolsProvider.notifier).setShowPreview(false);
                       },
                       style: OutlinedButton.styleFrom(
                         side: const BorderSide(color: Color(0xFF6C63FF)),

@@ -40,8 +40,8 @@ class _AiSummarizerBottomSheetState extends ConsumerState<AiSummarizerBottomShee
       return;
     }
 
-    ref.read(isGeneratingProvider.notifier).state = true;
-    ref.read(generatedSummaryProvider.notifier).state = '';
+    ref.read(aiToolsProvider.notifier).setGenerating(true);
+    ref.read(aiToolsProvider.notifier).clearSummary();
 
     try {
       final modelNames = ['gemini-2.5-flash', 'gemini-1.5-flash', 'gemini-pro'];
@@ -74,10 +74,10 @@ Please summarize this content in 2-3 sentences.
       final result = await model.generateContent([Content.text(prompt)]);
 
       if (result.text != null && result.text!.isNotEmpty) {
-        ref.read(generatedSummaryProvider.notifier).state = result.text!;
+        ref.read(aiToolsProvider.notifier).setSummary(result.text!);
         CustomToast.showSuccess("Success", "Summary generated successfully!");
       } else {
-        ref.read(generatedSummaryProvider.notifier).state = 'No summary generated. Please try again.';
+        ref.read(aiToolsProvider.notifier).setSummary('No summary generated. Please try again.');
         CustomToast.shoeFailed("Warning", "No summary was generated. Please try again.");
       }
     } catch (e, stackTrace) {
@@ -94,9 +94,9 @@ Please summarize this content in 2-3 sentences.
       }
 
       CustomToast.shoeFailed("Error", errorMessage);
-      ref.read(generatedSummaryProvider.notifier).state = 'Error: $errorMessage';
+      ref.read(aiToolsProvider.notifier).setSummary('Error: $errorMessage');
     } finally {
-      ref.read(isGeneratingProvider.notifier).state = false;
+      ref.read(aiToolsProvider.notifier).setGenerating(false);
     }
   }
 
@@ -199,7 +199,7 @@ Please summarize this content in 2-3 sentences.
                     padding: const EdgeInsets.symmetric(horizontal: 16.0),
                     child: Consumer(
                       builder: (context, ref, child) {
-                        final notes = ref.watch(notesProvider);
+                        final notes = ref.watch(notesProvider.select((s) => s.notes));
                         return DropdownButton(
                           borderRadius: BorderRadius.circular(16),
                           padding: const EdgeInsets.all(8),
@@ -231,8 +231,8 @@ Please summarize this content in 2-3 sentences.
 
                 Consumer(
                   builder: (context, ref, child) {
-                    final isGenerating = ref.watch(isGeneratingProvider);
-                    final generatedSummary = ref.watch(generatedSummaryProvider);
+                    final isGenerating = ref.watch(aiToolsProvider.select((s) => s.isGenerating));
+                    final generatedSummary = ref.watch(aiToolsProvider.select((s) => s.generatedSummary));
 
                     return Column(
                       children: [

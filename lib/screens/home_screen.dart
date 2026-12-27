@@ -50,7 +50,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               const SizedBox(height: 4),
               Consumer(
                 builder: (context, ref, child) {
-                  final count = ref.watch(notesProvider).length;
+                  final count = ref.watch(notesProvider.select((s) => s.notes.length));
                   return Text(
                     "$count Note${count != 1 ? 's' : ''}",
                     style: GoogleFonts.poppins(color: Colors.grey[600], fontSize: 14, fontWeight: FontWeight.w500),
@@ -94,7 +94,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     iconData: Icons.psychology_outlined,
                     text: 'AI Summarizer',
                     onTap: () {
-                      ref.read(generatedSummaryProvider.notifier).state = '';
+                      ref.invalidate(aiToolsProvider);
                       showModalBottomSheet(
                         context: context,
                         isScrollControlled: true,
@@ -128,14 +128,14 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
                 ToggleViewButton(
                   icon: Icons.grid_view_rounded,
-                  isSelected: ref.watch(selectViewStateProvider) == 'Grid',
-                  onTap: () => ref.read(selectViewStateProvider.notifier).update((state) => 'Grid'),
+                  isSelected: ref.watch(notesProvider.select((s) => s.viewMode)) == 'Grid',
+                  onTap: () => ref.read(notesProvider.notifier).setViewMode('Grid'),
                 ),
 
                 ToggleViewButton(
                   icon: Icons.format_list_bulleted_rounded,
-                  isSelected: ref.watch(selectViewStateProvider) == 'List',
-                  onTap: () => ref.read(selectViewStateProvider.notifier).update((state) => 'List'),
+                  isSelected: ref.watch(notesProvider.select((s) => s.viewMode)) == 'List',
+                  onTap: () => ref.read(notesProvider.notifier).setViewMode('List'),
                 ),
               ],
             ),
@@ -143,8 +143,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             Expanded(
               child: Consumer(
                 builder: (context, ref, child) {
-                  final notes = ref.watch(notesProvider);
-                  final viewMode = ref.watch(selectViewStateProvider);
+                  final notes = ref.watch(notesProvider.select((s) => s.notes));
+                  final viewMode = ref.watch(notesProvider.select((s) => s.viewMode));
 
                   if (notes.isEmpty) {
                     return const EmptyNotesWidget();

@@ -29,14 +29,18 @@ class _AddNotesScreenState extends ConsumerState<AddNotesScreen> {
       _titleController.text = widget.note!.title ?? '';
       _controller.document = Document.fromJson(jsonDecode(widget.note!.content ?? '{}'));
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        ref.read(selectColorStateProvider.notifier).update((state) => Color(int.parse(widget.note!.color ?? '0xFFFFFFFF')));
-        ref.read(selectCategoryStateProvider.notifier).update((state) => widget.note!.category ?? 'Personal');
+        ref.read(noteEditorProvider.notifier).initFromNote(
+              color: Color(int.parse(widget.note!.color ?? '0xFFFFFFFF')),
+              category: widget.note!.category ?? 'Personal',
+            );
       });
     } else if (widget.note != null && isAiNote) {
       _titleController.text = widget.note!.title ?? '';
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        ref.read(selectColorStateProvider.notifier).update((state) => Color(int.parse(widget.note!.color ?? '0xFFFFFFFF')));
-        ref.read(selectCategoryStateProvider.notifier).update((state) => widget.note!.category ?? 'AI Generated');
+        ref.read(noteEditorProvider.notifier).initFromNote(
+              color: Color(int.parse(widget.note!.color ?? '0xFFFFFFFF')),
+              category: widget.note!.category ?? 'AI Generated',
+            );
       });
     }
   }
@@ -78,12 +82,13 @@ class _AddNotesScreenState extends ConsumerState<AddNotesScreen> {
       return;
     }
 
+    final editorState = ref.read(noteEditorProvider);
     final note = NotesModel(
       title: title,
       content: content,
       date: widget.note != null ? widget.note!.date : DateTime.now(),
-      color: ref.watch(selectColorStateProvider).toARGB32().toString(),
-      category: ref.read(selectCategoryStateProvider),
+      color: editorState.selectedColor.toARGB32().toString(),
+      category: editorState.selectedCategory,
     );
 
     widget.note != null ? ref.read(notesProvider.notifier).updateNote(widget.note!.key!, note) : ref.read(notesProvider.notifier).addNote(note);
@@ -190,9 +195,9 @@ class _AddNotesScreenState extends ConsumerState<AddNotesScreen> {
                           final color = cardColors[index];
                           return Consumer(
                             builder: (context, ref, child) {
-                              final selectedColor = ref.watch(selectColorStateProvider);
+                              final selectedColor = ref.watch(noteEditorProvider.select((s) => s.selectedColor));
                               return GestureDetector(
-                                onTap: () => ref.read(selectColorStateProvider.notifier).update((state) => color),
+                                onTap: () => ref.read(noteEditorProvider.notifier).setColor(color),
                                 child: Container(
                                   margin: const EdgeInsets.only(right: 8),
                                   width: 32,
@@ -212,7 +217,7 @@ class _AddNotesScreenState extends ConsumerState<AddNotesScreen> {
 
                     Consumer(
                       builder: (context, ref, watch) {
-                        final selectedCategory = ref.watch(selectCategoryStateProvider);
+                        final selectedCategory = ref.watch(noteEditorProvider.select((s) => s.selectedCategory));
                         return Container(
                           padding: const EdgeInsets.symmetric(horizontal: 12),
                           decoration: BoxDecoration(borderRadius: BorderRadius.circular(20), color: Colors.grey.shade400),
@@ -224,7 +229,7 @@ class _AddNotesScreenState extends ConsumerState<AddNotesScreen> {
                               items: categories.map((cat) => DropdownMenuItem(value: cat, child: Text(cat))).toList(),
                               onChanged: (value) {
                                 if (value != null) {
-                                  ref.read(selectCategoryStateProvider.notifier).update((state) => value);
+                                  ref.read(noteEditorProvider.notifier).setCategory(value);
                                 }
                               },
                             ),
