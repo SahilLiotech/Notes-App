@@ -46,26 +46,14 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(
-                'Notes',
-                style: GoogleFonts.poppins(
-                  color: Colors.black87,
-                  fontSize: 24,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: 0.5,
-                ),
-              ),
+              Text('Notes', style: GoogleFonts.poppins(color: Colors.black87, fontSize: 24, fontWeight: FontWeight.w700, letterSpacing: 0.5)),
               const SizedBox(height: 4),
               Consumer(
                 builder: (context, ref, child) {
                   final count = ref.watch(notesProvider).length;
                   return Text(
                     "$count Note${count != 1 ? 's' : ''}",
-                    style: GoogleFonts.poppins(
-                      color: Colors.grey[600],
-                      fontSize: 14,
-                      fontWeight: FontWeight.w500,
-                    ),
+                    style: GoogleFonts.poppins(color: Colors.grey[600], fontSize: 14, fontWeight: FontWeight.w500),
                   );
                 },
               ),
@@ -85,37 +73,17 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(20.0),
                 color: Colors.white,
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.grey.withAlpha(25),
-                    spreadRadius: 1,
-                    blurRadius: 10,
-                    offset: const Offset(0, 2),
-                  ),
-                ],
+                boxShadow: [BoxShadow(color: Colors.grey.withAlpha(25), spreadRadius: 1, blurRadius: 10, offset: const Offset(0, 2))],
               ),
               child: SearchBarWidget(controller: searchController),
             ),
 
-            Text(
-              "Categories:",
-              style: GoogleFonts.poppins(
-                fontSize: 18,
-                fontWeight: FontWeight.w600,
-              ),
-              textAlign: TextAlign.start,
-            ),
+            Text("Categories:", style: GoogleFonts.poppins(fontSize: 18, fontWeight: FontWeight.w600), textAlign: TextAlign.start),
             FilterMenuWidget(),
 
             Padding(
               padding: const EdgeInsets.only(top: 8.0),
-              child: Text(
-                "Tools:",
-                style: GoogleFonts.poppins(
-                  fontSize: 18,
-                  fontWeight: FontWeight.w500,
-                ),
-              ),
+              child: Text("Tools:", style: GoogleFonts.poppins(fontSize: 18, fontWeight: FontWeight.w500)),
             ),
             SingleChildScrollView(
               scrollDirection: Axis.horizontal,
@@ -131,12 +99,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                         context: context,
                         isScrollControlled: true,
                         useRootNavigator: true,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.only(
-                            topLeft: Radius.circular(20),
-                            topRight: Radius.circular(20),
-                          ),
-                        ),
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.only(topLeft: Radius.circular(20), topRight: Radius.circular(20))),
                         builder: (context) => const AiSummarizerBottomSheet(),
                       );
                     },
@@ -149,12 +112,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                         context: context,
                         isScrollControlled: true,
                         useRootNavigator: true,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.only(
-                            topLeft: Radius.circular(20),
-                            topRight: Radius.circular(20),
-                          ),
-                        ),
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.only(topLeft: Radius.circular(20), topRight: Radius.circular(20))),
                         builder: (context) => const GenerateNotesBottomSheet(),
                       );
                     },
@@ -166,31 +124,18 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             Row(
               spacing: 12,
               children: [
-                Text(
-                  'View:',
-                  style: GoogleFonts.poppins(
-                    fontSize: 18,
-                    fontWeight: FontWeight.w500,
-                    color: Colors.black87,
-                  ),
-                ),
+                Text('View:', style: GoogleFonts.poppins(fontSize: 18, fontWeight: FontWeight.w500, color: Colors.black87)),
 
                 ToggleViewButton(
                   icon: Icons.grid_view_rounded,
                   isSelected: ref.watch(selectViewStateProvider) == 'Grid',
-                  onTap:
-                      () => ref
-                          .read(selectViewStateProvider.notifier)
-                          .update((state) => 'Grid'),
+                  onTap: () => ref.read(selectViewStateProvider.notifier).update((state) => 'Grid'),
                 ),
 
                 ToggleViewButton(
                   icon: Icons.format_list_bulleted_rounded,
                   isSelected: ref.watch(selectViewStateProvider) == 'List',
-                  onTap:
-                      () => ref
-                          .read(selectViewStateProvider.notifier)
-                          .update((state) => 'List'),
+                  onTap: () => ref.read(selectViewStateProvider.notifier).update((state) => 'List'),
                 ),
               ],
             ),
@@ -214,24 +159,17 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                         physics: const BouncingScrollPhysics(),
                         itemBuilder: (context, index) {
                           final note = notes[index];
-                          return FadeInUp(
-                            duration: Duration(milliseconds: 300 + index * 100),
-                            child: NotesCard(index: index, note: note),
-                          );
+                          return FadeInUp(duration: Duration(milliseconds: 300 + index * 100), child: NotesCard(index: index, note: note));
                         },
                       )
                       : ListView.separated(
                         itemCount: notes.length,
-                        separatorBuilder:
-                            (context, _) => const SizedBox(height: 12),
+                        separatorBuilder: (context, _) => const SizedBox(height: 12),
                         physics: const BouncingScrollPhysics(),
                         padding: const EdgeInsets.only(bottom: 20),
                         itemBuilder: (context, index) {
                           final note = notes[index];
-                          return FadeInRight(
-                            duration: Duration(milliseconds: 300 + index * 100),
-                            child: NotesCard(index: index, note: note),
-                          );
+                          return FadeInRight(duration: Duration(milliseconds: 300 + index * 100), child: NotesCard(index: index, note: note));
                         },
                       );
                 },
@@ -242,10 +180,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () {
-          Navigator.push(
-            context,
-            MaterialPageRoute(builder: (context) => AddNotesScreen()),
-          );
+          Navigator.push(context, MaterialPageRoute(builder: (context) => AddNotesScreen()));
         },
         backgroundColor: const Color(0xFF6C63FF),
         elevation: 4,
@@ -254,13 +189,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           children: [
             const Icon(Icons.add, color: Colors.white),
 
-            Text(
-              'New Note',
-              style: GoogleFonts.poppins(
-                color: Colors.white,
-                fontWeight: FontWeight.w500,
-              ),
-            ),
+            Text('New Note', style: GoogleFonts.poppins(color: Colors.white, fontWeight: FontWeight.w500)),
           ],
         ),
       ),

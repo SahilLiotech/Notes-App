@@ -19,11 +19,5 @@ class NotesModel extends HiveObject {
   @HiveField(4)
   String? category;
 
-  NotesModel({
-    required this.title,
-    required this.content,
-    required this.date,
-    required this.color,
-    required this.category,
-  });
+  NotesModel({required this.title, required this.content, required this.date, required this.color, required this.category});
 }

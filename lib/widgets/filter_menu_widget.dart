@@ -7,15 +7,7 @@ import '../provider/notes_provider.dart';
 class FilterMenuWidget extends ConsumerWidget {
   const FilterMenuWidget({super.key});
 
-  final List<String> categories = const [
-    'All',
-    'AI Generated',
-    'Personal',
-    'Work',
-    'Ideas',
-    'To-Do',
-    'Other',
-  ];
+  final List<String> categories = const ['All', 'AI Generated', 'Personal', 'Work', 'Ideas', 'To-Do', 'Other'];
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -31,23 +23,15 @@ class FilterMenuWidget extends ConsumerWidget {
 
             return GestureDetector(
               onTap: () {
-                ref
-                    .read(selectCategoryStateProvider.notifier)
-                    .update((state) => category);
+                ref.read(selectCategoryStateProvider.notifier).update((state) => category);
                 ref.read(notesProvider.notifier).filterNotes(category);
               },
               child: Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 12,
-                  vertical: 8,
-                ),
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                 decoration: BoxDecoration(
                   color: isSelected ? primaryColor : primaryColor.withAlpha(26),
                   borderRadius: BorderRadius.circular(20),
-                  border: Border.all(
-                    color: isSelected ? primaryColor : Colors.transparent,
-                    width: 2,
-                  ),
+                  border: Border.all(color: isSelected ? primaryColor : Colors.transparent, width: 2),
                 ),
                 child: Text(
                   category,

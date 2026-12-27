@@ -13,20 +13,10 @@ class EmptyNotesWidget extends StatelessWidget {
         children: [
           Icon(Icons.note_alt_outlined, size: 80, color: Colors.grey.shade300),
 
-          Text(
-            'No notes yet',
-            style: GoogleFonts.poppins(
-              fontSize: 18,
-              color: Colors.grey.shade400,
-              fontWeight: FontWeight.w500,
-            ),
-          ),
+          Text('No notes yet', style: GoogleFonts.poppins(fontSize: 18, color: Colors.grey.shade400, fontWeight: FontWeight.w500)),
           Text(
             'Create your first note by tapping the + button',
-            style: GoogleFonts.poppins(
-              fontSize: 14,
-              color: Colors.grey.shade400,
-            ),
+            style: GoogleFonts.poppins(fontSize: 14, color: Colors.grey.shade400),
             textAlign: TextAlign.center,
           ),
         ],

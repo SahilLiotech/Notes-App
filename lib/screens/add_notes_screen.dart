@@ -27,30 +27,16 @@ class _AddNotesScreenState extends ConsumerState<AddNotesScreen> {
     super.initState();
     if (widget.note != null && !isAiNote) {
       _titleController.text = widget.note!.title ?? '';
-      _controller.document = Document.fromJson(
-        jsonDecode(widget.note!.content ?? '{}'),
-      );
+      _controller.document = Document.fromJson(jsonDecode(widget.note!.content ?? '{}'));
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        ref
-            .read(selectColorStateProvider.notifier)
-            .update(
-              (state) => Color(int.parse(widget.note!.color ?? '0xFFFFFFFF')),
-            );
-        ref
-            .read(selectCategoryStateProvider.notifier)
-            .update((state) => widget.note!.category ?? 'Personal');
+        ref.read(selectColorStateProvider.notifier).update((state) => Color(int.parse(widget.note!.color ?? '0xFFFFFFFF')));
+        ref.read(selectCategoryStateProvider.notifier).update((state) => widget.note!.category ?? 'Personal');
       });
     } else if (widget.note != null && isAiNote) {
       _titleController.text = widget.note!.title ?? '';
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        ref
-            .read(selectColorStateProvider.notifier)
-            .update(
-              (state) => Color(int.parse(widget.note!.color ?? '0xFFFFFFFF')),
-            );
-        ref
-            .read(selectCategoryStateProvider.notifier)
-            .update((state) => widget.note!.category ?? 'AI Generated');
+        ref.read(selectColorStateProvider.notifier).update((state) => Color(int.parse(widget.note!.color ?? '0xFFFFFFFF')));
+        ref.read(selectCategoryStateProvider.notifier).update((state) => widget.note!.category ?? 'AI Generated');
       });
     }
   }
@@ -70,14 +56,7 @@ class _AddNotesScreenState extends ConsumerState<AddNotesScreen> {
     Colors.purple.shade200,
   ];
 
-  final List<String> categories = [
-    'Personal',
-    'AI Generated',
-    'Work',
-    'Ideas',
-    'To-Do',
-    'Other',
-  ];
+  final List<String> categories = ['Personal', 'AI Generated', 'Work', 'Ideas', 'To-Do', 'Other'];
 
   @override
   void dispose() {
@@ -93,12 +72,9 @@ class _AddNotesScreenState extends ConsumerState<AddNotesScreen> {
     final content = jsonEncode(_controller.document.toDelta().toJson());
 
     if (title.isEmpty || content.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Title and content cannot be empty'),
-          behavior: SnackBarBehavior.floating,
-        ),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Title and content cannot be empty'), behavior: SnackBarBehavior.floating));
       return;
     }
 
@@ -110,9 +86,7 @@ class _AddNotesScreenState extends ConsumerState<AddNotesScreen> {
       category: ref.read(selectCategoryStateProvider),
     );
 
-    widget.note != null
-        ? ref.read(notesProvider.notifier).updateNote(widget.note!.key!, note)
-        : ref.read(notesProvider.notifier).addNote(note);
+    widget.note != null ? ref.read(notesProvider.notifier).updateNote(widget.note!.key!, note) : ref.read(notesProvider.notifier).addNote(note);
     Navigator.pop(context);
   }
 
@@ -123,16 +97,10 @@ class _AddNotesScreenState extends ConsumerState<AddNotesScreen> {
       builder:
           (context) => OptionsBottomSheet(
             onShare: () {
-              SavePdfHelper().sharePdf(
-                widget.note!.title!,
-                widget.note!.content!,
-              );
+              SavePdfHelper().sharePdf(widget.note!.title!, widget.note!.content!);
             },
             onDownload: () {
-              SavePdfHelper().savePdf(
-                widget.note!.title!,
-                widget.note!.content!,
-              );
+              SavePdfHelper().savePdf(widget.note!.title!, widget.note!.content!);
             },
             onDelete: () {
               ref.read(notesProvider.notifier).deleteNote(widget.note!);
@@ -157,10 +125,7 @@ class _AddNotesScreenState extends ConsumerState<AddNotesScreen> {
             spacing: 4,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              IconButton(
-                icon: const Icon(Icons.arrow_back_ios, color: Colors.black),
-                onPressed: () => Navigator.pop(context),
-              ),
+              IconButton(icon: const Icon(Icons.arrow_back_ios, color: Colors.black), onPressed: () => Navigator.pop(context)),
               Expanded(
                 child: Column(
                   spacing: 4,
@@ -169,40 +134,21 @@ class _AddNotesScreenState extends ConsumerState<AddNotesScreen> {
                   children: [
                     Text(
                       widget.note != null ? 'Edit Note' : 'New Note',
-                      style: GoogleFonts.poppins(
-                        color: Colors.black87,
-                        fontSize: 24,
-                        fontWeight: FontWeight.w700,
-                        letterSpacing: 0.5,
-                      ),
+                      style: GoogleFonts.poppins(color: Colors.black87, fontSize: 24, fontWeight: FontWeight.w700, letterSpacing: 0.5),
                     ),
                     Text(
-                      widget.note != null
-                          ? 'Last edited: ${DateFormat('dd/MM/yyy HH:mm').format(widget.note!.date!)}'
-                          : 'Creating a new note',
-                      style: GoogleFonts.poppins(
-                        color: Colors.grey[600],
-                        fontSize: 14,
-                        fontWeight: FontWeight.w500,
-                      ),
+                      widget.note != null ? 'Last edited: ${DateFormat('dd/MM/yyy HH:mm').format(widget.note!.date!)}' : 'Creating a new note',
+                      style: GoogleFonts.poppins(color: Colors.grey[600], fontSize: 14, fontWeight: FontWeight.w500),
                     ),
                   ],
                 ),
               ),
-              if (widget.note != null)
-                IconButton(
-                  icon: const Icon(Icons.more_vert, color: Colors.black),
-                  onPressed: _showOptionsMenu,
-                ),
+              if (widget.note != null) IconButton(icon: const Icon(Icons.more_vert, color: Colors.black), onPressed: _showOptionsMenu),
               TextButton(
                 onPressed: _saveNote,
                 child: Text(
                   widget.note != null ? 'Update' : 'Save',
-                  style: GoogleFonts.poppins(
-                    color: const Color(0xFF6C63FF),
-                    fontWeight: FontWeight.w600,
-                    fontSize: 16,
-                  ),
+                  style: GoogleFonts.poppins(color: const Color(0xFF6C63FF), fontWeight: FontWeight.w600, fontSize: 16),
                 ),
               ),
             ],
@@ -223,10 +169,7 @@ class _AddNotesScreenState extends ConsumerState<AddNotesScreen> {
                 decoration: InputDecoration(
                   hintText: 'Title',
                   hintStyle: GoogleFonts.poppins(color: Colors.grey),
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide(color: Colors.black, width: 1),
-                  ),
+                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide(color: Colors.black, width: 1)),
                   contentPadding: const EdgeInsets.symmetric(horizontal: 8),
                 ),
                 readOnly: isAiNote, // Make title read-only for AI notes
@@ -247,14 +190,9 @@ class _AddNotesScreenState extends ConsumerState<AddNotesScreen> {
                           final color = cardColors[index];
                           return Consumer(
                             builder: (context, ref, child) {
-                              final selectedColor = ref.watch(
-                                selectColorStateProvider,
-                              );
+                              final selectedColor = ref.watch(selectColorStateProvider);
                               return GestureDetector(
-                                onTap:
-                                    () => ref
-                                        .read(selectColorStateProvider.notifier)
-                                        .update((state) => color),
+                                onTap: () => ref.read(selectColorStateProvider.notifier).update((state) => color),
                                 child: Container(
                                   margin: const EdgeInsets.only(right: 8),
                                   width: 32,
@@ -262,13 +200,7 @@ class _AddNotesScreenState extends ConsumerState<AddNotesScreen> {
                                   decoration: BoxDecoration(
                                     color: color,
                                     shape: BoxShape.circle,
-                                    border: Border.all(
-                                      color:
-                                          selectedColor == color
-                                              ? Colors.black
-                                              : Colors.transparent,
-                                      width: 2,
-                                    ),
+                                    border: Border.all(color: selectedColor == color ? Colors.black : Colors.transparent, width: 2),
                                   ),
                                 ),
                               );
@@ -280,42 +212,19 @@ class _AddNotesScreenState extends ConsumerState<AddNotesScreen> {
 
                     Consumer(
                       builder: (context, ref, watch) {
-                        final selectedCategory = ref.watch(
-                          selectCategoryStateProvider,
-                        );
+                        final selectedCategory = ref.watch(selectCategoryStateProvider);
                         return Container(
                           padding: const EdgeInsets.symmetric(horizontal: 12),
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(20),
-                            color: Colors.grey.shade400,
-                          ),
+                          decoration: BoxDecoration(borderRadius: BorderRadius.circular(20), color: Colors.grey.shade400),
                           child: DropdownButtonHideUnderline(
                             child: DropdownButton<String>(
                               value: selectedCategory,
-                              style: GoogleFonts.poppins(
-                                fontSize: 14,
-                                color: Colors.black,
-                              ),
-                              icon: const Icon(
-                                Icons.keyboard_arrow_down,
-                                size: 20,
-                              ),
-                              items:
-                                  categories
-                                      .map(
-                                        (cat) => DropdownMenuItem(
-                                          value: cat,
-                                          child: Text(cat),
-                                        ),
-                                      )
-                                      .toList(),
+                              style: GoogleFonts.poppins(fontSize: 14, color: Colors.black),
+                              icon: const Icon(Icons.keyboard_arrow_down, size: 20),
+                              items: categories.map((cat) => DropdownMenuItem(value: cat, child: Text(cat))).toList(),
                               onChanged: (value) {
                                 if (value != null) {
-                                  ref
-                                      .read(
-                                        selectCategoryStateProvider.notifier,
-                                      )
-                                      .update((state) => value);
+                                  ref.read(selectCategoryStateProvider.notifier).update((state) => value);
                                 }
                               },
                             ),
@@ -341,26 +250,11 @@ class _AddNotesScreenState extends ConsumerState<AddNotesScreen> {
                         child: MarkdownBody(
                           data: widget.note!.content ?? '',
                           styleSheet: MarkdownStyleSheet(
-                            p: GoogleFonts.poppins(
-                              fontSize: 14,
-                              color: Colors.black,
-                            ),
-                            h1: GoogleFonts.poppins(
-                              fontSize: 22,
-                              fontWeight: FontWeight.bold,
-                            ),
-                            h2: GoogleFonts.poppins(
-                              fontSize: 18,
-                              fontWeight: FontWeight.bold,
-                            ),
-                            h3: GoogleFonts.poppins(
-                              fontSize: 16,
-                              fontWeight: FontWeight.bold,
-                            ),
-                            code: GoogleFonts.robotoMono(
-                              fontSize: 13,
-                              color: Colors.deepPurple,
-                            ),
+                            p: GoogleFonts.poppins(fontSize: 14, color: Colors.black),
+                            h1: GoogleFonts.poppins(fontSize: 22, fontWeight: FontWeight.bold),
+                            h2: GoogleFonts.poppins(fontSize: 18, fontWeight: FontWeight.bold),
+                            h3: GoogleFonts.poppins(fontSize: 16, fontWeight: FontWeight.bold),
+                            code: GoogleFonts.robotoMono(fontSize: 13, color: Colors.deepPurple),
                           ),
                         ),
                       ),
@@ -379,12 +273,7 @@ class _AddNotesScreenState extends ConsumerState<AddNotesScreen> {
                         controller: _controller,
                         scrollController: ScrollController(),
                         focusNode: _contentFocusNode,
-                        config: QuillEditorConfig(
-                          scrollable: true,
-                          expands: true,
-                          padding: EdgeInsets.zero,
-                          placeholder: "Start writing...",
-                        ),
+                        config: QuillEditorConfig(scrollable: true, expands: true, padding: EdgeInsets.zero, placeholder: "Start writing..."),
                       ),
                     ),
                   ),

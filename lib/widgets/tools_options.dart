@@ -5,12 +5,7 @@ class ToolsOptions extends StatelessWidget {
   final IconData? iconData;
   final String text;
   final VoidCallback onTap;
-  const ToolsOptions({
-    super.key,
-    required this.iconData,
-    required this.text,
-    required this.onTap,
-  });
+  const ToolsOptions({super.key, required this.iconData, required this.text, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -28,14 +23,7 @@ class ToolsOptions extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Icon(iconData, color: Color(0xFF6C63FF)),
-            Text(
-              text,
-              style: GoogleFonts.poppins(
-                color: Color(0xFF6C63FF),
-                fontSize: 14,
-                fontWeight: FontWeight.w500,
-              ),
-            ),
+            Text(text, style: GoogleFonts.poppins(color: Color(0xFF6C63FF), fontSize: 14, fontWeight: FontWeight.w500)),
           ],
         ),
       ),

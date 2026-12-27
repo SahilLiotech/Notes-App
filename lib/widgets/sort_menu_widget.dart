@@ -16,20 +16,8 @@ class SortMenuWidget extends ConsumerWidget {
 
         itemBuilder: (context) {
           return [
-            PopupMenuItem(
-              value: 'Old to New',
-              child: Text(
-                'Old to New',
-                style: GoogleFonts.poppins(fontSize: 14, color: Colors.black87),
-              ),
-            ),
-            PopupMenuItem(
-              value: 'New to Old',
-              child: Text(
-                'New to Old',
-                style: GoogleFonts.poppins(fontSize: 14, color: Colors.black87),
-              ),
-            ),
+            PopupMenuItem(value: 'Old to New', child: Text('Old to New', style: GoogleFonts.poppins(fontSize: 14, color: Colors.black87))),
+            PopupMenuItem(value: 'New to Old', child: Text('New to Old', style: GoogleFonts.poppins(fontSize: 14, color: Colors.black87))),
           ];
         },
         onSelected: (value) {

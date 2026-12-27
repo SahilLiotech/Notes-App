@@ -15,14 +15,7 @@ class SearchBarWidget extends ConsumerWidget {
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(20.0),
         color: Colors.white,
-        boxShadow: [
-          BoxShadow(
-            color: Colors.grey.withAlpha(25),
-            spreadRadius: 1,
-            blurRadius: 10,
-            offset: const Offset(0, 2),
-          ),
-        ],
+        boxShadow: [BoxShadow(color: Colors.grey.withAlpha(25), spreadRadius: 1, blurRadius: 10, offset: const Offset(0, 2))],
       ),
       child: Row(
         children: [
@@ -31,19 +24,10 @@ class SearchBarWidget extends ConsumerWidget {
               controller: controller,
               decoration: InputDecoration(
                 hintText: 'Search notes...',
-                hintStyle: GoogleFonts.poppins(
-                  fontSize: 16,
-                  color: Colors.grey,
-                ),
+                hintStyle: GoogleFonts.poppins(fontSize: 16, color: Colors.grey),
                 prefixIcon: Icon(Icons.search),
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(20.0),
-                  borderSide: BorderSide.none,
-                ),
-                contentPadding: const EdgeInsets.symmetric(
-                  vertical: 16.0,
-                  horizontal: 16.0,
-                ),
+                border: OutlineInputBorder(borderRadius: BorderRadius.circular(20.0), borderSide: BorderSide.none),
+                contentPadding: const EdgeInsets.symmetric(vertical: 16.0, horizontal: 16.0),
               ),
               onChanged: (value) {
                 ref.read(notesProvider.notifier).searchNotes(value);

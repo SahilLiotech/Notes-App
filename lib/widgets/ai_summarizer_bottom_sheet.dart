@@ -12,12 +12,10 @@ class AiSummarizerBottomSheet extends ConsumerStatefulWidget {
   const AiSummarizerBottomSheet({super.key});
 
   @override
-  ConsumerState<AiSummarizerBottomSheet> createState() =>
-      _AiSummarizerBottomSheetState();
+  ConsumerState<AiSummarizerBottomSheet> createState() => _AiSummarizerBottomSheetState();
 }
 
-class _AiSummarizerBottomSheetState
-    extends ConsumerState<AiSummarizerBottomSheet> {
+class _AiSummarizerBottomSheetState extends ConsumerState<AiSummarizerBottomSheet> {
   final TextEditingController promptController = TextEditingController();
   NotesModel? selectedNote;
 
@@ -37,12 +35,8 @@ class _AiSummarizerBottomSheetState
       return;
     }
 
-    if (selectedNote!.content == null ||
-        selectedNote!.content!.trim().isEmpty) {
-      CustomToast.shoeFailed(
-        "Error",
-        "Selected note has no content to summarize.",
-      );
+    if (selectedNote!.content == null || selectedNote!.content!.trim().isEmpty) {
+      CustomToast.shoeFailed("Error", "Selected note has no content to summarize.");
       return;
     }
 
@@ -83,12 +77,8 @@ Please summarize this content in 2-3 sentences.
         ref.read(generatedSummaryProvider.notifier).state = result.text!;
         CustomToast.showSuccess("Success", "Summary generated successfully!");
       } else {
-        ref.read(generatedSummaryProvider.notifier).state =
-            'No summary generated. Please try again.';
-        CustomToast.shoeFailed(
-          "Warning",
-          "No summary was generated. Please try again.",
-        );
+        ref.read(generatedSummaryProvider.notifier).state = 'No summary generated. Please try again.';
+        CustomToast.shoeFailed("Warning", "No summary was generated. Please try again.");
       }
     } catch (e, stackTrace) {
       debugPrint('Error generating summary: $e');
@@ -96,8 +86,7 @@ Please summarize this content in 2-3 sentences.
 
       String errorMessage = 'Failed to generate summary.';
       if (e.toString().contains('permission')) {
-        errorMessage =
-            'Permission denied. Please check your Firebase configuration.';
+        errorMessage = 'Permission denied. Please check your Firebase configuration.';
       } else if (e.toString().contains('network')) {
         errorMessage = 'Network error. Please check your internet connection.';
       } else if (e.toString().contains('quota')) {
@@ -105,8 +94,7 @@ Please summarize this content in 2-3 sentences.
       }
 
       CustomToast.shoeFailed("Error", errorMessage);
-      ref.read(generatedSummaryProvider.notifier).state =
-          'Error: $errorMessage';
+      ref.read(generatedSummaryProvider.notifier).state = 'Error: $errorMessage';
     } finally {
       ref.read(isGeneratingProvider.notifier).state = false;
     }
@@ -118,14 +106,7 @@ Please summarize this content in 2-3 sentences.
       decoration: BoxDecoration(
         color: Colors.grey.shade100,
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black12,
-            blurRadius: 20,
-            spreadRadius: 0,
-            offset: Offset(0, -5),
-          ),
-        ],
+        boxShadow: [BoxShadow(color: Colors.black12, blurRadius: 20, spreadRadius: 0, offset: Offset(0, -5))],
       ),
       child: SingleChildScrollView(
         child: SizedBox(
@@ -139,10 +120,7 @@ Please summarize this content in 2-3 sentences.
                   child: Container(
                     width: 40,
                     height: 4,
-                    decoration: BoxDecoration(
-                      color: Colors.grey.shade500,
-                      borderRadius: BorderRadius.circular(2),
-                    ),
+                    decoration: BoxDecoration(color: Colors.grey.shade500, borderRadius: BorderRadius.circular(2)),
                   ),
                 ),
                 const SizedBox(height: 24),
@@ -162,19 +140,9 @@ Please summarize this content in 2-3 sentences.
                                 end: Alignment.bottomRight,
                               ),
                               borderRadius: BorderRadius.circular(16),
-                              boxShadow: [
-                                BoxShadow(
-                                  color: const Color(0xFF6C63FF).withAlpha(39),
-                                  blurRadius: 12,
-                                  offset: const Offset(0, 4),
-                                ),
-                              ],
+                              boxShadow: [BoxShadow(color: const Color(0xFF6C63FF).withAlpha(39), blurRadius: 12, offset: const Offset(0, 4))],
                             ),
-                            child: const Icon(
-                              Icons.psychology_outlined,
-                              color: Colors.white,
-                              size: 24,
-                            ),
+                            child: const Icon(Icons.psychology_outlined, color: Colors.white, size: 24),
                           ),
                           const SizedBox(width: 16),
                           Expanded(
@@ -183,19 +151,11 @@ Please summarize this content in 2-3 sentences.
                               children: [
                                 Text(
                                   'AI Summarizer',
-                                  style: GoogleFonts.poppins(
-                                    fontSize: 22,
-                                    fontWeight: FontWeight.w700,
-                                    color: Colors.grey.shade900,
-                                  ),
+                                  style: GoogleFonts.poppins(fontSize: 22, fontWeight: FontWeight.w700, color: Colors.grey.shade900),
                                 ),
                                 Text(
                                   'Powered by AI',
-                                  style: GoogleFonts.poppins(
-                                    fontSize: 12,
-                                    fontWeight: FontWeight.w500,
-                                    color: const Color(0xFF6C63FF),
-                                  ),
+                                  style: GoogleFonts.poppins(fontSize: 12, fontWeight: FontWeight.w500, color: const Color(0xFF6C63FF)),
                                 ),
                               ],
                             ),
@@ -209,15 +169,8 @@ Please summarize this content in 2-3 sentences.
                       },
                       child: Container(
                         padding: const EdgeInsets.all(8),
-                        decoration: BoxDecoration(
-                          color: Colors.grey.shade300,
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: Icon(
-                          Icons.close,
-                          color: Colors.grey.shade600,
-                          size: 20,
-                        ),
+                        decoration: BoxDecoration(color: Colors.grey.shade300, borderRadius: BorderRadius.circular(12)),
+                        child: Icon(Icons.close, color: Colors.grey.shade600, size: 20),
                       ),
                     ),
                   ],
@@ -226,21 +179,13 @@ Please summarize this content in 2-3 sentences.
 
                 Text(
                   "Select a note to generate a concise summary, AI-Powered summary",
-                  style: GoogleFonts.poppins(
-                    fontSize: 15,
-                    color: Colors.grey.shade600,
-                    height: 1.4,
-                  ),
+                  style: GoogleFonts.poppins(fontSize: 15, color: Colors.grey.shade600, height: 1.4),
                 ),
                 const SizedBox(height: 32),
 
                 Text(
                   'Choose a note to summarize',
-                  style: GoogleFonts.poppins(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w600,
-                    color: Colors.grey.shade900,
-                  ),
+                  style: GoogleFonts.poppins(fontSize: 16, fontWeight: FontWeight.w600, color: Colors.grey.shade900),
                 ),
                 const SizedBox(height: 12),
 
@@ -248,13 +193,7 @@ Please summarize this content in 2-3 sentences.
                   decoration: BoxDecoration(
                     border: Border.all(color: Colors.grey.shade500, width: 1),
                     borderRadius: BorderRadius.circular(16),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.grey.shade200,
-                        blurRadius: 10,
-                        offset: const Offset(0, 4),
-                      ),
-                    ],
+                    boxShadow: [BoxShadow(color: Colors.grey.shade200, blurRadius: 10, offset: const Offset(0, 4))],
                   ),
                   child: Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 16.0),
@@ -266,10 +205,7 @@ Please summarize this content in 2-3 sentences.
                           padding: const EdgeInsets.all(8),
                           isExpanded: true,
                           underline: const SizedBox(),
-                          hint: const Text(
-                            'Select a note',
-                            style: TextStyle(color: Colors.grey),
-                          ),
+                          hint: const Text('Select a note', style: TextStyle(color: Colors.grey)),
                           value: selectedNote,
                           items:
                               notes.isNotEmpty
@@ -277,20 +213,10 @@ Please summarize this content in 2-3 sentences.
                                     return DropdownMenuItem(
                                       value: note,
 
-                                      child: Text(
-                                        note.title ?? 'No Title',
-                                        style: GoogleFonts.poppins(
-                                          fontSize: 14,
-                                          color: Colors.grey.shade800,
-                                        ),
-                                      ),
+                                      child: Text(note.title ?? 'No Title', style: GoogleFonts.poppins(fontSize: 14, color: Colors.grey.shade800)),
                                     );
                                   }).toList()
-                                  : [
-                                    DropdownMenuItem(
-                                      child: Text('No notes available'),
-                                    ),
-                                  ],
+                                  : [DropdownMenuItem(child: Text('No notes available'))],
                           onChanged: (value) {
                             setState(() {
                               selectedNote = value as NotesModel?;
@@ -306,9 +232,7 @@ Please summarize this content in 2-3 sentences.
                 Consumer(
                   builder: (context, ref, child) {
                     final isGenerating = ref.watch(isGeneratingProvider);
-                    final generatedSummary = ref.watch(
-                      generatedSummaryProvider,
-                    );
+                    final generatedSummary = ref.watch(generatedSummaryProvider);
 
                     return Column(
                       children: [
@@ -321,54 +245,29 @@ Please summarize this content in 2-3 sentences.
                               backgroundColor: const Color(0xFF6C63FF),
                               foregroundColor: Colors.white,
                               elevation: 0,
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(16),
-                              ),
+                              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                               disabledBackgroundColor: Colors.grey.shade300,
                             ),
                             child:
                                 isGenerating
                                     ? Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.center,
+                                      mainAxisAlignment: MainAxisAlignment.center,
                                       children: [
                                         const SizedBox(
                                           width: 20,
                                           height: 20,
-                                          child: CircularProgressIndicator(
-                                            strokeWidth: 2,
-                                            valueColor:
-                                                AlwaysStoppedAnimation<Color>(
-                                                  Colors.white,
-                                                ),
-                                          ),
+                                          child: CircularProgressIndicator(strokeWidth: 2, valueColor: AlwaysStoppedAnimation<Color>(Colors.white)),
                                         ),
                                         const SizedBox(width: 12),
-                                        Text(
-                                          'Generating...',
-                                          style: GoogleFonts.poppins(
-                                            fontSize: 16,
-                                            fontWeight: FontWeight.w600,
-                                          ),
-                                        ),
+                                        Text('Generating...', style: GoogleFonts.poppins(fontSize: 16, fontWeight: FontWeight.w600)),
                                       ],
                                     )
                                     : Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.center,
+                                      mainAxisAlignment: MainAxisAlignment.center,
                                       children: [
-                                        const Icon(
-                                          Icons.psychology_outlined,
-                                          size: 20,
-                                        ),
+                                        const Icon(Icons.psychology_outlined, size: 20),
                                         const SizedBox(width: 8),
-                                        Text(
-                                          'Generate Summary',
-                                          style: GoogleFonts.poppins(
-                                            fontSize: 16,
-                                            fontWeight: FontWeight.w600,
-                                          ),
-                                        ),
+                                        Text('Generate Summary', style: GoogleFonts.poppins(fontSize: 16, fontWeight: FontWeight.w600)),
                                       ],
                                     ),
                           ),
@@ -383,61 +282,31 @@ Please summarize this content in 2-3 sentences.
                               color: Colors.white,
                               borderRadius: BorderRadius.circular(16),
                               border: Border.all(color: Colors.grey.shade300),
-                              boxShadow: [
-                                BoxShadow(
-                                  color: Colors.grey.shade200,
-                                  blurRadius: 8,
-                                  offset: const Offset(0, 2),
-                                ),
-                              ],
+                              boxShadow: [BoxShadow(color: Colors.grey.shade200, blurRadius: 8, offset: const Offset(0, 2))],
                             ),
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Row(
                                   children: [
-                                    Icon(
-                                      Icons.summarize,
-                                      color: const Color(0xFF6C63FF),
-                                      size: 20,
-                                    ),
+                                    Icon(Icons.summarize, color: const Color(0xFF6C63FF), size: 20),
                                     const SizedBox(width: 8),
                                     Text(
                                       'Generated Summary',
-                                      style: GoogleFonts.poppins(
-                                        fontSize: 16,
-                                        fontWeight: FontWeight.w600,
-                                        color: Colors.grey.shade900,
-                                      ),
+                                      style: GoogleFonts.poppins(fontSize: 16, fontWeight: FontWeight.w600, color: Colors.grey.shade900),
                                     ),
                                     IconButton(
                                       onPressed: () {
-                                        Clipboard.setData(
-                                          ClipboardData(text: generatedSummary),
-                                        ).then((_) {
-                                          CustomToast.showSuccess(
-                                            "Copied",
-                                            "Summary copied to clipboard!",
-                                          );
+                                        Clipboard.setData(ClipboardData(text: generatedSummary)).then((_) {
+                                          CustomToast.showSuccess("Copied", "Summary copied to clipboard!");
                                         });
                                       },
-                                      icon: Icon(
-                                        Icons.copy,
-                                        color: Colors.grey.shade600,
-                                        size: 20,
-                                      ),
+                                      icon: Icon(Icons.copy, color: Colors.grey.shade600, size: 20),
                                     ),
                                   ],
                                 ),
                                 const SizedBox(height: 12),
-                                Text(
-                                  generatedSummary,
-                                  style: GoogleFonts.poppins(
-                                    fontSize: 14,
-                                    color: Colors.grey.shade700,
-                                    height: 1.5,
-                                  ),
-                                ),
+                                Text(generatedSummary, style: GoogleFonts.poppins(fontSize: 14, color: Colors.grey.shade700, height: 1.5)),
                               ],
                             ),
                           ),
@@ -449,13 +318,7 @@ Please summarize this content in 2-3 sentences.
                 const SizedBox(height: 16),
 
                 Center(
-                  child: Text(
-                    'AI-generated content may not always be accurate',
-                    style: GoogleFonts.poppins(
-                      fontSize: 12,
-                      color: Colors.black45,
-                    ),
-                  ),
+                  child: Text('AI-generated content may not always be accurate', style: GoogleFonts.poppins(fontSize: 12, color: Colors.black45)),
                 ),
 
                 SizedBox(height: MediaQuery.of(context).viewInsets.bottom),

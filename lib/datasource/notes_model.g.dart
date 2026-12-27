@@ -60,8 +60,5 @@ class NotesModelAdapter extends TypeAdapter<NotesModel> {
 
   @override
   bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is NotesModelAdapter &&
-          runtimeType == other.runtimeType &&
-          typeId == other.typeId;
+      identical(this, other) || other is NotesModelAdapter && runtimeType == other.runtimeType && typeId == other.typeId;
 }

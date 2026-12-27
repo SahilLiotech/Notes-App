@@ -25,26 +25,14 @@ class NotesCard extends ConsumerWidget {
         color: Colors.transparent,
         child: InkWell(
           onTap: () {
-            Navigator.push(
-              context,
-              MaterialPageRoute(
-                builder: (context) => AddNotesScreen(note: note),
-              ),
-            );
+            Navigator.push(context, MaterialPageRoute(builder: (context) => AddNotesScreen(note: note)));
           },
           borderRadius: BorderRadius.circular(20.0),
           child: Container(
             decoration: BoxDecoration(
               color: Color(int.parse(note.color!)),
               borderRadius: BorderRadius.circular(20.0),
-              boxShadow: [
-                BoxShadow(
-                  color: Color(int.parse(note.color!)).withAlpha(3),
-                  spreadRadius: 1,
-                  blurRadius: 10,
-                  offset: const Offset(0, 4),
-                ),
-              ],
+              boxShadow: [BoxShadow(color: Color(int.parse(note.color!)).withAlpha(3), spreadRadius: 1, blurRadius: 10, offset: const Offset(0, 4))],
             ),
             child: Padding(
               padding: const EdgeInsets.all(16.0),
@@ -59,20 +47,12 @@ class NotesCard extends ConsumerWidget {
                       Expanded(
                         child: Text(
                           note.title ?? "Untitled Note",
-                          style: GoogleFonts.poppins(
-                            fontSize: 18,
-                            fontWeight: FontWeight.bold,
-                            color: Colors.black,
-                          ),
+                          style: GoogleFonts.poppins(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.black),
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                         ),
                       ),
-                      InkWell(
-                        onTap: () => _showOptionsMenu(context, note, ref),
-
-                        child: const Icon(Icons.more_vert),
-                      ),
+                      InkWell(onTap: () => _showOptionsMenu(context, note, ref), child: const Icon(Icons.more_vert)),
                     ],
                   ),
 
@@ -85,85 +65,39 @@ class NotesCard extends ConsumerWidget {
                                 ? MarkdownBody(
                                   data: note.content!,
                                   styleSheet: MarkdownStyleSheet(
-                                    p: GoogleFonts.poppins(
-                                      fontSize: 14,
-                                      color: Colors.black,
-                                    ),
-                                    h1: GoogleFonts.poppins(
-                                      fontSize: 18,
-                                      fontWeight: FontWeight.bold,
-                                    ),
-                                    h2: GoogleFonts.poppins(
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.bold,
-                                    ),
-                                    h3: GoogleFonts.poppins(
-                                      fontSize: 15,
-                                      fontWeight: FontWeight.bold,
-                                    ),
-                                    code: GoogleFonts.robotoMono(
-                                      fontSize: 13,
-                                      color: Colors.deepPurple,
-                                    ),
+                                    p: GoogleFonts.poppins(fontSize: 14, color: Colors.black),
+                                    h1: GoogleFonts.poppins(fontSize: 18, fontWeight: FontWeight.bold),
+                                    h2: GoogleFonts.poppins(fontSize: 16, fontWeight: FontWeight.bold),
+                                    h3: GoogleFonts.poppins(fontSize: 15, fontWeight: FontWeight.bold),
+                                    code: GoogleFonts.robotoMono(fontSize: 13, color: Colors.deepPurple),
                                   ),
                                 )
                                 : QuillEditor(
                                   controller: QuillController(
                                     readOnly: true,
-                                    document: Document.fromJson(
-                                      jsonDecode(note.content!),
-                                    ),
-                                    selection: const TextSelection.collapsed(
-                                      offset: 0,
-                                    ),
+                                    document: Document.fromJson(jsonDecode(note.content!)),
+                                    selection: const TextSelection.collapsed(offset: 0),
                                   ),
                                   scrollController: ScrollController(),
                                   focusNode: FocusNode(),
-                                  config: const QuillEditorConfig(
-                                    padding: EdgeInsets.zero,
-                                    showCursor: false,
-                                    autoFocus: false,
-                                    expands: false,
-                                  ),
+                                  config: const QuillEditorConfig(padding: EdgeInsets.zero, showCursor: false, autoFocus: false, expands: false),
                                 ),
                       ),
                     )
                   else
-                    Text(
-                      "No content",
-                      style: GoogleFonts.poppins(
-                        fontSize: 14,
-                        color: Colors.black,
-                      ),
-                    ),
+                    Text("No content", style: GoogleFonts.poppins(fontSize: 14, color: Colors.black)),
                   const SizedBox(height: 8),
                   Text(
-                    note.date != null
-                        ? DateFormat('dd MMM  hh:mm a').format(note.date!)
-                        : "",
+                    note.date != null ? DateFormat('dd MMM  hh:mm a').format(note.date!) : "",
 
-                    style: GoogleFonts.poppins(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w500,
-                      color: Colors.black,
-                    ),
+                    style: GoogleFonts.poppins(fontSize: 12, fontWeight: FontWeight.w500, color: Colors.black),
                   ),
                   Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 10,
-                      vertical: 4,
-                    ),
-                    decoration: BoxDecoration(
-                      color: Colors.black.withAlpha(40),
-                      borderRadius: BorderRadius.circular(12),
-                    ),
+                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                    decoration: BoxDecoration(color: Colors.black.withAlpha(40), borderRadius: BorderRadius.circular(12)),
                     child: Text(
                       note.category ?? "No Category",
-                      style: GoogleFonts.poppins(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w500,
-                        color: Colors.black,
-                      ),
+                      style: GoogleFonts.poppins(fontSize: 12, fontWeight: FontWeight.w500, color: Colors.black),
                     ),
                   ),
                 ],

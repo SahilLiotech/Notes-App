@@ -13,10 +13,7 @@ class SavePdfHelper {
   void savePdf(String fileName, String content) async {
     final permissionStatus = await _requestStoragePermission();
     if (!permissionStatus) {
-      CustomToast.shoeFailed(
-        "Permission Denied",
-        "Storage permission is required to save PDF.",
-      );
+      CustomToast.shoeFailed("Permission Denied", "Storage permission is required to save PDF.");
       return;
     }
 
@@ -26,21 +23,8 @@ class SavePdfHelper {
         pageFormat: PdfPageFormat.a4,
         build:
             (context) => [
-              pw.Header(
-                level: 0,
-                child: pw.Text(
-                  fileName,
-                  style: pw.TextStyle(
-                    fontSize: 24,
-                    fontWeight: pw.FontWeight.bold,
-                  ),
-                ),
-              ),
-              pw.RichText(
-                text: _convertQuillToPdfTextSpan(
-                  Document.fromJson(jsonDecode(content)),
-                ),
-              ),
+              pw.Header(level: 0, child: pw.Text(fileName, style: pw.TextStyle(fontSize: 24, fontWeight: pw.FontWeight.bold))),
+              pw.RichText(text: _convertQuillToPdfTextSpan(Document.fromJson(jsonDecode(content)))),
             ],
       ),
     );
@@ -55,10 +39,7 @@ class SavePdfHelper {
     final file = File("${outputDir.path}/$fileName.pdf");
     await file.writeAsBytes(await pdf.save());
 
-    CustomToast.showSuccess(
-      "PDF SAVED SUCCESSFULLY",
-      "PDF saved at ${file.path}",
-    );
+    CustomToast.showSuccess("PDF SAVED SUCCESSFULLY", "PDF saved at ${file.path}");
 
     final filePath = file.path;
     await OpenFile.open(filePath);
@@ -71,21 +52,8 @@ class SavePdfHelper {
         pageFormat: PdfPageFormat.a4,
         build:
             (context) => [
-              pw.Header(
-                level: 0,
-                child: pw.Text(
-                  fileName,
-                  style: pw.TextStyle(
-                    fontSize: 24,
-                    fontWeight: pw.FontWeight.bold,
-                  ),
-                ),
-              ),
-              pw.RichText(
-                text: _convertQuillToPdfTextSpan(
-                  Document.fromJson(jsonDecode(content)),
-                ),
-              ),
+              pw.Header(level: 0, child: pw.Text(fileName, style: pw.TextStyle(fontSize: 24, fontWeight: pw.FontWeight.bold))),
+              pw.RichText(text: _convertQuillToPdfTextSpan(Document.fromJson(jsonDecode(content)))),
             ],
       ),
     );
@@ -100,9 +68,7 @@ class SavePdfHelper {
     await file.writeAsBytes(await pdf.save());
 
     final xFile = XFile(filePath);
-    SharePlus.instance.share(
-      ShareParams(files: [xFile], text: "Sharing Note: $fileName"),
-    );
+    SharePlus.instance.share(ShareParams(files: [xFile], text: "Sharing Note: $fileName"));
   }
 
   Future<bool> _requestStoragePermission() async {
@@ -129,16 +95,9 @@ class SavePdfHelper {
             pw.TextSpan(
               text: text,
               style: style.copyWith(
-                fontWeight:
-                    op.attributes!['bold'] == true ? pw.FontWeight.bold : null,
-                fontStyle:
-                    op.attributes!['italic'] == true
-                        ? pw.FontStyle.italic
-                        : null,
-                decoration:
-                    op.attributes!['underline'] == true
-                        ? pw.TextDecoration.underline
-                        : null,
+                fontWeight: op.attributes!['bold'] == true ? pw.FontWeight.bold : null,
+                fontStyle: op.attributes!['italic'] == true ? pw.FontStyle.italic : null,
+                decoration: op.attributes!['underline'] == true ? pw.TextDecoration.underline : null,
               ),
             ),
           );

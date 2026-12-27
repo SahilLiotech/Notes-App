@@ -5,20 +5,12 @@ class OptionsBottomSheet extends StatelessWidget {
   final VoidCallback onDownload;
   final VoidCallback onDelete;
 
-  const OptionsBottomSheet({
-    super.key,
-    required this.onShare,
-    required this.onDownload,
-    required this.onDelete,
-  });
+  const OptionsBottomSheet({super.key, required this.onShare, required this.onDownload, required this.onDelete});
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: const BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-      ),
+      decoration: const BoxDecoration(color: Colors.white, borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
       child: SafeArea(
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -27,10 +19,7 @@ class OptionsBottomSheet extends StatelessWidget {
               margin: const EdgeInsets.only(top: 10),
               width: 40,
               height: 4,
-              decoration: BoxDecoration(
-                color: Colors.grey.shade300,
-                borderRadius: BorderRadius.circular(10),
-              ),
+              decoration: BoxDecoration(color: Colors.grey.shade300, borderRadius: BorderRadius.circular(10)),
             ),
             const SizedBox(height: 20),
             _buildOptionTile(
@@ -77,13 +66,7 @@ class OptionsBottomSheet extends StatelessWidget {
   }) {
     return ListTile(
       leading: Icon(icon, color: isDestructive ? Colors.red : Colors.black),
-      title: Text(
-        title,
-        style: TextStyle(
-          color: isDestructive ? Colors.red : Colors.black,
-          fontWeight: FontWeight.w500,
-        ),
-      ),
+      title: Text(title, style: TextStyle(color: isDestructive ? Colors.red : Colors.black, fontWeight: FontWeight.w500)),
       onTap: onTap,
     );
   }

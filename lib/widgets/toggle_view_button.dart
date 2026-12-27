@@ -5,12 +5,7 @@ class ToggleViewButton extends StatelessWidget {
   final bool isSelected;
   final VoidCallback onTap;
 
-  const ToggleViewButton({
-    super.key,
-    required this.icon,
-    required this.isSelected,
-    required this.onTap,
-  });
+  const ToggleViewButton({super.key, required this.icon, required this.isSelected, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -22,22 +17,9 @@ class ToggleViewButton extends StatelessWidget {
         decoration: BoxDecoration(
           color: isSelected ? const Color(0xFF6C63FF) : Colors.grey[300],
           borderRadius: BorderRadius.circular(12),
-          boxShadow:
-              isSelected
-                  ? [
-                    BoxShadow(
-                      color: Colors.grey.withAlpha(75),
-                      blurRadius: 10,
-                      offset: const Offset(0, 4),
-                    ),
-                  ]
-                  : [],
+          boxShadow: isSelected ? [BoxShadow(color: Colors.grey.withAlpha(75), blurRadius: 10, offset: const Offset(0, 4))] : [],
         ),
-        child: Icon(
-          icon,
-          color: isSelected ? Colors.white : Colors.black54,
-          size: 20,
-        ),
+        child: Icon(icon, color: isSelected ? Colors.white : Colors.black54, size: 20),
       ),
     );
   }

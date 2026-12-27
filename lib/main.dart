@@ -1,4 +1,6 @@
+import 'package:device_preview_minus/device_preview_minus.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_ce/hive_ce.dart';
@@ -7,8 +9,7 @@ import 'package:notes_app/firebase_options.dart';
 import 'package:notes_app/screens/home_screen.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:flutter_quill/flutter_quill.dart';
-import 'package:flutter_localizations/flutter_localizations.dart'
-    show GlobalWidgetsLocalizations;
+import 'package:flutter_localizations/flutter_localizations.dart' show GlobalWidgetsLocalizations;
 import 'package:toastification/toastification.dart';
 
 void main() async {
@@ -21,7 +22,7 @@ void main() async {
 
   Hive.registerAdapter(NotesModelAdapter());
   await Hive.openBox<NotesModel>('notes');
-  runApp(const MyApp());
+  runApp(DevicePreview(enabled: !kReleaseMode, builder: (context) => const MyApp()));
 }
 
 class MyApp extends StatelessWidget {
@@ -32,19 +33,21 @@ class MyApp extends StatelessWidget {
     return ProviderScope(
       child: ToastificationWrapper(
         child: MaterialApp(
+          locale: DevicePreview.locale(context),
           localizationsDelegates: const [
             GlobalMaterialLocalizations.delegate,
             GlobalWidgetsLocalizations.delegate,
             FlutterQuillLocalizations.delegate,
           ],
           // Bridge material_ui Theme/Localizations for legacy packages (e.g. flutter_quill, flutter_markdown_plus).
-          // ignore: deprecated_member_use
-          builder: (context, child) => MaterialUiCompatibilityBridge(child: child!),
+          builder: (context, child) {
+            final previewChild = DevicePreview.appBuilder(context, child);
+            // ignore: deprecated_member_use
+            return MaterialUiCompatibilityBridge(child: previewChild);
+          },
           debugShowCheckedModeBanner: false,
           title: 'Flutter Demo',
-          theme: ThemeData(
-            colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
-          ),
+          theme: ThemeData(colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple)),
           home: const HomeScreen(),
         ),
       ),
