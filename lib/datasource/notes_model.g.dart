@@ -8,20 +8,34 @@ part of 'notes_model.dart';
 
 class NotesModelAdapter extends TypeAdapter<NotesModel> {
   @override
-  final int typeId = 0;
+  final typeId = 0;
 
   @override
   NotesModel read(BinaryReader reader) {
     final numOfFields = reader.readByte();
-    final fields = <int, dynamic>{
-      for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
-    };
+    dynamic field0, field1, field2, field3, field4;
+    for (var i = 0; i < numOfFields; i++) {
+      switch (reader.readByte()) {
+        case 0:
+          field0 = reader.read();
+        case 1:
+          field1 = reader.read();
+        case 2:
+          field2 = reader.read();
+        case 3:
+          field3 = reader.read();
+        case 4:
+          field4 = reader.read();
+        default:
+          reader.read();
+      }
+    }
     return NotesModel(
-      title: fields[0] as String?,
-      content: fields[1] as String?,
-      date: fields[2] as DateTime?,
-      color: fields[3] as String?,
-      category: fields[4] as String?,
+      title: field0 as String?,
+      content: field1 as String?,
+      date: field2 as DateTime?,
+      color: field3 as String?,
+      category: field4 as String?,
     );
   }
 

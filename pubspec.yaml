@@ -11,7 +11,7 @@ publish_to: "none" # Remove this line if you wish to publish to pub.dev
 # build by specifying --build-name and --build-number, respectively.
 # In Android, build-name is used as versionName while build-number used as versionCode.
 # Read more about Android versioning at https://developer.android.com/studio/publish/versioning
-# In iOS, build-name is used as CFBundleShortVersionString while build-number is used as CFBundleVersion.
+# In iOS, build-name is used as CFBundleShortVersi≥onString while build-number is used as CFBundleVersion.
 # Read more about iOS versioning at
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
@@ -36,13 +36,11 @@ dependencies:
   cupertino_icons: ^1.0.8
   riverpod: ^2.6.1
   flutter_riverpod: ^2.6.1
-  hive: ^2.2.3
-  hive_flutter: ^1.1.0
   flutter_staggered_grid_view: ^0.7.0
   animate_do: ^4.2.0
   path_provider: ^2.1.5
-  google_fonts: ^6.2.1
-  flutter_quill: ^11.4.1
+  google_fonts: ^9.0.0
+  flutter_quill: ^11.6.0
   flutter_localizations:
     sdk: flutter
   intl: ^0.20.2
@@ -55,6 +53,9 @@ dependencies:
   firebase_core: ^3.15.0
   firebase_ai: ^2.2.0
   flutter_markdown_plus: ^1.0.3
+  hive_ce: ^2.26.7
+  hive_ce_flutter: ^2.6.4
+  material_ui: ^1.14.0
 
 dev_dependencies:
   flutter_test:
@@ -67,12 +68,7 @@ dev_dependencies:
   # rules and activating additional ones.
   flutter_lints: ^6.0.0
   build_runner: ^2.4.15
-  hive_generator: ^2.0.1
-
-# For information on the generic Dart part of this file, see the
-# following page: https://dart.dev/tools/pub/pubspec
-
-# The following section is specific to Flutter packages.
+  hive_ce_generator: ^1.13.2
 flutter:
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in

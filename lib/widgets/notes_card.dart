@@ -1,5 +1,5 @@
 import 'dart:convert';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 import 'package:flutter_quill/flutter_quill.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -84,9 +84,7 @@ class NotesCard extends ConsumerWidget {
                             note.category == "AI Generated"
                                 ? MarkdownBody(
                                   data: note.content!,
-                                  styleSheet: MarkdownStyleSheet.fromTheme(
-                                    Theme.of(context),
-                                  ).copyWith(
+                                  styleSheet: MarkdownStyleSheet(
                                     p: GoogleFonts.poppins(
                                       fontSize: 14,
                                       color: Colors.black,

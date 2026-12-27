@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 import 'package:flutter_quill/flutter_quill.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -340,9 +340,7 @@ class _AddNotesScreenState extends ConsumerState<AddNotesScreen> {
                       child: SingleChildScrollView(
                         child: MarkdownBody(
                           data: widget.note!.content ?? '',
-                          styleSheet: MarkdownStyleSheet.fromTheme(
-                            Theme.of(context),
-                          ).copyWith(
+                          styleSheet: MarkdownStyleSheet(
                             p: GoogleFonts.poppins(
                               fontSize: 14,
                               color: Colors.black,

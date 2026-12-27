@@ -1,5 +1,5 @@
 import 'package:firebase_ai/firebase_ai.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
@@ -500,9 +500,7 @@ class _GenerateNotesBottomSheetState
           child: SingleChildScrollView(
             child: MarkdownBody(
               data: generatedContent,
-              styleSheet: MarkdownStyleSheet.fromTheme(
-                Theme.of(context),
-              ).copyWith(
+              styleSheet: MarkdownStyleSheet(
                 h1: GoogleFonts.poppins(
                   fontSize: 22,
                   fontWeight: FontWeight.bold,
