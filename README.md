@@ -1,22 +1,64 @@
-# My Notes — AI-Powered Flutter Notes App
+<div align="center">
+  <img src="assets/images/app_logo.png" alt="My Notes Logo" width="96" height="96" />
+  <h1>My Notes</h1>
+  <p>
+    A modern, high-contrast, AI-powered <strong>Notes</strong> application built with
+    <strong>Flutter</strong>, <strong>Riverpod 3</strong>, <strong>Hive CE</strong>,
+    <strong>Flutter Quill</strong>, and <strong>Firebase AI Logic</strong>.
+  </p>
 
-A modern, high-contrast **Notes** application built with **Flutter**, **Riverpod 3**, **Hive CE**, **Flutter Quill**, and **Firebase AI Logic**. Designed for both **mobile and tablet** viewports with an adaptive master-detail layout, monochrome Zinc Light / Obsidian Dark themes, and an interactive animated mascot.
+  <p>
+    <img src="https://img.shields.io/badge/Flutter-3.x-02569B?logo=flutter&logoColor=white" alt="Flutter" />
+    <img src="https://img.shields.io/badge/Dart-%5E3.7.2-0175C2?logo=dart&logoColor=white" alt="Dart" />
+    <img src="https://img.shields.io/badge/State-Riverpod%203-00B4AB" alt="Riverpod 3" />
+    <img src="https://img.shields.io/badge/Storage-Hive%20CE-FFA000" alt="Hive CE" />
+    <img src="https://img.shields.io/badge/AI-Firebase%20AI%20Logic-FFCA28?logo=firebase&logoColor=black" alt="Firebase AI Logic" />
+  </p>
+
+  <p>
+    <a href="#screenshots">Screenshots</a> ·
+    <a href="#features">Features</a> ·
+    <a href="#architecture">Architecture</a> ·
+    <a href="#tech-stack">Tech Stack</a> ·
+    <a href="#getting-started">Getting Started</a>
+  </p>
+</div>
+
+---
+
+## Screenshots
+
+<div align="center">
+
+| Home — Zinc Light | Home — Obsidian Dark | Rich-Text Editor |
+| :---: | :---: | :---: |
+| <img src="screenshots/home_light.png" width="230" alt="Home Light Theme" /> | <img src="screenshots/home_dark.png" width="230" alt="Home Dark Theme" /> | <img src="screenshots/editor.png" width="230" alt="Rich-Text Note Editor" /> |
+
+<br/>
+
+| AI Note Generator | AI Note Summarizer |
+| :---: | :---: |
+| <img src="screenshots/ai_generate.png" width="230" alt="AI Note Generator" /> | <img src="screenshots/ai_summarize.png" width="230" alt="AI Note Summarizer" /> |
+
+</div>
 
 ---
 
 ## Features
 
 - **Choreographed Launch Splash & Interactive Mascot**
-  - Custom `CustomPainter` scalloped mascot that rises on launch, reacts with a two-line handwritten typewriter intro, and transitions seamlessly into [`PeekingMascot`](lib/notes/view/widgets/peeking_mascot.dart) above the search bar (with natural blinking, idle glance, search tracking, and tap bounce).
+  - Custom `CustomPainter` scalloped mascot on [`SplashScreen`](lib/notes/view/screens/splash_screen.dart) that rises on launch, types a two-line handwritten intro, and transitions into [`PeekingMascot`](lib/notes/view/widgets/peeking_mascot.dart) above the search bar (with natural blinking, idle glance, search tracking, and tap bounce).
 - **Adaptive Mobile & Tablet Workspace**
-  - Single-pane masonry grid / list view on mobile; master-detail split-view (`width >= 760`) on tablet and desktop viewports.
+  - Single-pane masonry grid or list view on mobile; master-detail split-view (`width >= 760`) on tablet and desktop viewports.
 - **Rich-Text Note Editor**
   - Powered by `flutter_quill` with a custom high-contrast formatting toolbar (bold, italic, underline, lists, checklists, code blocks, undo/redo) and note appearance customization.
 - **Fast Search, Filtering & Organization**
-  - Instant search with matching card highlights, category filter pills (`All`, `Personal`, `Work`, `Ideas`, `Study`, plus custom categories), sorting (`Newest first`, `Oldest first`, `Title A–Z`), pinning with a featured pinned spotlight card, and grid/list toggle.https://cdn.movin.design/media/mv-04513.mp4
+  - Instant search with matching card highlights, category filter pills (`All`, `Personal`, `Work`, `Ideas`, `Study`, `Tasks`, `AI Generated`, plus custom categories), sorting (`Newest first`, `Oldest first`, `Title A–Z`), pinning with a featured pinned spotlight card, and grid/list toggle.
 - **AI Note Assistant (Firebase AI Logic)**
   - **Generate Notes** from a topic or prompt in four formats: *Structured*, *Bullet Points*, *Meeting Notes*, and *Study Guide*.
-  - **Summarize Notes** in *Brief* or *Detailed* mode, powered by `gemini-3.5-flash-lite` and Firebase App Check integration.
+  - **Summarize Notes** in *Brief* or *Detailed* mode, powered by `gemini-3.5-flash-lite` with Firebase App Check integration.
+- **Themes & Typography**
+  - Monochrome **Zinc Light** and **Obsidian Dark** themes with `Plus Jakarta Sans` typography.
 - **Export & Share**
   - Export formatted notes to PDF (`pdf` + `open_file`) or share plain text (`share_plus`).
 - **Offline-First Local Storage**
@@ -70,8 +112,10 @@ lib/
 - Flutter SDK (`Dart ^3.7.2`)
 - A Firebase project configured with **Firebase AI Logic** and **Firebase App Check**
 
-### 2. Install Dependencies & Generate Code
+### 2. Clone & Install Dependencies
 ```bash
+git clone https://github.com/SahilLiotech/Notes-App.git
+cd Notes-App
 flutter pub get
 dart run build_runner build --delete-conflicting-outputs
 ```
