@@ -1,6 +1,6 @@
 <div align="center">
-  <img src="assets/images/app_logo.png" alt="My Notes Logo" width="96" height="96" />
-  <h1>My Notes</h1>
+  <img src="assets/images/app_logo.png" alt="PeekNote Logo" width="96" height="96" />
+  <h1>PeekNote</h1>
   <p>
     A modern, high-contrast, AI-powered <strong>Notes</strong> application built with
     <strong>Flutter</strong>, <strong>Riverpod 3</strong>, <strong>Hive CE</strong>,
@@ -8,6 +8,9 @@
   </p>
 
   <p>
+    <a href="https://github.com/SahilLiotech/Notes-App/releases">
+      <img src="https://img.shields.io/badge/Download-Android%20APK-3DDC84?logo=android&logoColor=white" alt="Download Android APK" />
+    </a>
     <img src="https://img.shields.io/badge/Flutter-3.x-02569B?logo=flutter&logoColor=white" alt="Flutter" />
     <img src="https://img.shields.io/badge/Dart-%5E3.7.2-0175C2?logo=dart&logoColor=white" alt="Dart" />
     <img src="https://img.shields.io/badge/State-Riverpod%203-00B4AB" alt="Riverpod 3" />

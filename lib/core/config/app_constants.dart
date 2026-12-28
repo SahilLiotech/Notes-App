@@ -1,5 +1,5 @@
 abstract final class AppConstants {
-  static const String appName = 'My Notes';
+  static const String appName = 'PeekNote';
   static const String notesBoxName = 'notes';
   static const String settingsBoxName = 'app_settings';
 

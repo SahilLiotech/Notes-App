@@ -127,7 +127,7 @@ void main() {
       await tester.pumpWidget(buildTestApp(size: const Size(390, 844)));
       await tester.pump(const Duration(milliseconds: 700));
 
-      expect(find.text('My Notes'), findsOneWidget);
+      expect(find.text('PeekNote'), findsOneWidget);
       expect(find.text('No notes yet'), findsOneWidget);
       expect(find.text('New Note'), findsOneWidget);
     });
