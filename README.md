@@ -8,7 +8,7 @@
   </p>
 
   <p>
-    <a href="https://github.com/SahilLiotech/Notes-App/releases">
+    <a href="https://github.com/SahilLiotech/Notes-App/releases/latest">
       <img src="https://img.shields.io/badge/Download-Android%20APK-3DDC84?logo=android&logoColor=white" alt="Download Android APK" />
     </a>
     <img src="https://img.shields.io/badge/Flutter-3.x-02569B?logo=flutter&logoColor=white" alt="Flutter" />
