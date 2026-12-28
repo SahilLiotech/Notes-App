@@ -57,6 +57,7 @@ dependencies:
   material_ui: ^1.14.0
   device_preview_minus: ^1.6.0
   riverpod_annotation: ^4.0.8
+  firebase_app_check: ^0.5.3
 
 dev_dependencies:
   flutter_test:

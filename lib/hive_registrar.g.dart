@@ -3,16 +3,16 @@
 // Check in to version control
 
 import 'package:hive_ce/hive_ce.dart';
-import 'package:notes_app/datasource/notes_model.dart';
+import 'package:notes_app/notes/model/note_model.dart';
 
 extension HiveRegistrar on HiveInterface {
   void registerAdapters() {
-    registerAdapter(NotesModelAdapter());
+    registerAdapter(NoteModelAdapter());
   }
 }
 
 extension IsolatedHiveRegistrar on IsolatedHiveInterface {
   void registerAdapters() {
-    registerAdapter(NotesModelAdapter());
+    registerAdapter(NoteModelAdapter());
   }
 }
